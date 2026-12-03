@@ -1,331 +1,69 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kartik Dhaktod Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
-<style>
-/* Layout: poster hero (name behind portrait), then manifesto words, work, services, process, studio, sunset contact */
-:root{--bg:#0e0d0d;--panel:#191716;--line:#33302e;--text:#f7f4f1;--muted:#a49e99;--orange:#ff6a13;--amber:#ffc45c;--red:#a9140b;color-scheme:dark;--f:'Archivo','Arial Narrow',system-ui,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{background:var(--bg);color:var(--text);font:16px/1.6 var(--f);overflow-x:hidden}
-a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
-:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-.big{font-stretch:125%;font-weight:800;text-transform:uppercase;line-height:1;letter-spacing:-.01em}
-.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
-section{padding:110px 0;position:relative}
-.pill{display:inline-flex;align-items:center;gap:14px;background:var(--text);color:#111;border-radius:99px;padding:7px 7px 7px 22px;font-weight:700;transition:transform .25s,box-shadow .25s}
-.pill i{width:40px;height:40px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-style:normal;transition:rotate .3s}
-.pill:hover{box-shadow:0 10px 40px rgba(255,106,19,.45)}.pill:hover i{rotate:45deg}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2ee68a;margin-right:9px;animation:blink 2s infinite}
-@keyframes blink{50%{opacity:.3}}
-
-.top{position:absolute;inset:0 0 auto;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,52px);font-size:.88rem}
-.top b{font-stretch:125%}.top a.mail{color:var(--muted)}
-#menuBtn{border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:7px 18px}
-@media(max-width:700px){.top a.mail{display:none}}
-#menu{position:fixed;inset:0;z-index:40;background:#0b0a0a;padding:90px 8vw;display:flex;flex-direction:column;justify-content:center;clip-path:circle(0 at 92% 4%);visibility:hidden;transition:clip-path .7s,visibility .7s}
-#menu.open{clip-path:circle(150% at 92% 4%);visibility:visible}
-#menu a{font-size:clamp(2.2rem,8vw,5rem);color:#57514d;transition:color .2s,padding .3s}
-#menu a:hover,#menu a:focus-visible{color:var(--text);padding-left:24px}
-#closeMenu{position:absolute;top:24px;right:30px;font-size:1.1rem}
-
-.hero{height:100vh;min-height:640px;max-height:980px;padding:0;overflow:hidden;background:#0c0302}
-.aura{position:absolute;inset:-20%;background:radial-gradient(ellipse 26% 55% at 86% 46%,#ffe2b0,#ff7a00 28%,transparent 70%),radial-gradient(ellipse 36% 40% at 12% 84%,#ffd9a0,#ff6a00 30%,transparent 70%),radial-gradient(ellipse 60% 60% at 50% 70%,var(--red),transparent 70%);animation:breathe 9s ease-in-out infinite alternate;translate:var(--px,0) var(--py,0)}
-@keyframes breathe{to{transform:scale(1.12) rotate(5deg);opacity:.8}}
-.name{position:absolute;top:11%;left:0;right:0;text-align:center;z-index:1;font-size:15.2vw;white-space:nowrap}
-.name span{display:inline-block;animation:drop 1s cubic-bezier(.2,.9,.2,1) backwards;animation-delay:calc(var(--i)*70ms)}
-@keyframes drop{from{translate:0 -60%;opacity:0}}
-.sur{position:absolute;top:calc(11% + 15.6vw);left:clamp(18px,4vw,52px);right:clamp(18px,4vw,52px);z-index:1;display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:12px;color:#d8cbc4;font-size:.95rem}
-.outline{position:absolute;bottom:8%;width:100%;text-align:center;font-size:11.5vw;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.28);z-index:3;pointer-events:none}
-#orbit{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
-#portrait{position:absolute;bottom:0;left:50%;height:76%;aspect-ratio:4/5;translate:-50% 0;z-index:2;transition:transform .2s ease-out}
-#portrait svg,#portrait img{width:100%;height:100%;object-fit:contain;object-position:bottom}
-.side{position:absolute;z-index:5;bottom:110px}
-.left{left:clamp(18px,4vw,52px);max-width:270px}
-.left h2{font-size:1.15rem;font-stretch:112%;line-height:1.3;margin-bottom:8px}
-.left p{color:#d8c6bd;font-size:.88rem;margin-bottom:22px}
-#feature{right:clamp(18px,4vw,52px);width:240px;background:rgba(60,25,20,.45);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:10px}
-#fart{display:block;width:100%;height:130px;border-radius:13px}
-#feature div{display:flex;justify-content:space-between;align-items:center;padding:10px 4px 2px;gap:8px;font-size:.82rem}
-#feature button{width:28px;height:28px;border-radius:50%;background:var(--text);color:#111;flex:none}
-.dock{position:fixed;bottom:18px;left:50%;translate:-50% 0;z-index:30;display:flex;gap:4px;background:rgba(40,36,35,.72);backdrop-filter:blur(16px);padding:6px;border-radius:99px;border:1px solid rgba(255,255,255,.1)}
-.dock a{padding:7px 17px;border-radius:99px;font-size:.84rem;color:#cfc8c3;white-space:nowrap;transition:background .3s,color .3s}
-.dock a.on{background:var(--text);color:#111;font-weight:700}
-@media(max-width:900px){#feature,.left p,.left h2{display:none}.left{bottom:82px;left:50%;translate:-50% 0}#portrait{height:62%;bottom:0}.name{top:15%}.sur{top:calc(15% + 16vw);font-size:.78rem}.dock a{padding:6px 9px;font-size:.75rem}.outline{bottom:19%}}
-
-.badge{position:absolute;right:6vw;top:-70px;width:140px;height:140px;border-radius:50%;background:var(--bg);z-index:5}
-.badge svg{width:100%;height:100%;animation:turn 14s linear infinite}@keyframes turn{to{rotate:360deg}}
-.badge b{position:absolute;inset:0;display:grid;place-items:center;font-size:2rem;color:var(--orange)}
-
-#about{min-height:90vh;display:grid;place-items:center;text-align:center;overflow:hidden}
-.words p{font-size:clamp(2rem,8.4vw,6.8rem);color:#2c2927;transition:color .3s,scale .3s}
-.words p.on{color:var(--text);scale:1.06}
-.float{position:absolute;width:clamp(70px,13vw,170px);aspect-ratio:4/3;border-radius:14px;opacity:.9;box-shadow:0 20px 50px #000}
-.intro{max-width:52ch;margin:34px auto 0;color:var(--muted)}
-
-.head{text-align:center;position:relative;margin-bottom:50px}
-.head .ghost{font-size:clamp(2.6rem,12vw,10rem);color:#1d1b1a;white-space:nowrap}
-.head h2{font-size:clamp(1.3rem,3vw,2rem);margin-top:-.9em;position:relative}
-.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:34px}
-.filters button{border:1px solid var(--line);border-radius:99px;padding:7px 18px;font-size:.88rem}
-.filters [aria-pressed=true]{background:var(--text);color:#111}
-[hidden]{display:none!important}
-#portrait img{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
-.works{display:grid;grid-template-columns:1fr 1fr;gap:34px}
-.work{text-align:left;min-width:0;transition:transform .2s ease-out}
-.work:nth-child(even){margin-top:60px}
-.work:first-child{grid-column:1/-1}
-.work[hidden]{display:none}
-.shot{border-radius:18px;overflow:hidden;position:relative}
-.shot canvas{display:block;width:100%;aspect-ratio:4/3;transition:scale .6s}
-.work:hover canvas{scale:1.08}
-.shot em{position:absolute;right:16px;bottom:16px;background:var(--text);color:#111;border-radius:99px;padding:6px 18px;font-style:normal;font-weight:700;font-size:.82rem}
-.work h3{margin-top:16px;font-size:1.3rem}.work small{color:var(--muted)}
-@media(max-width:680px){.works{grid-template-columns:1fr}.work:nth-child(even){margin-top:0}}
-
-#services{background:#f4f2ef;color:#161413;border-radius:34px}
-#services .ghost{color:#e5e1dc}
-.svc{border-bottom:1px solid #d5d0ca}
-.svc button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px;text-align:left;font-size:clamp(1.2rem,3.6vw,2.5rem);transition:padding .3s}
-.svc button:hover{padding-left:40px}.svc i{font-style:normal;transition:rotate .35s}
-.svc .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s}
-.svc .body div{overflow:hidden}.svc .body p{padding:0 26px;max-width:60ch;color:#c9c3be}
-.svc.open{background:#1c1a19;color:var(--text);border-radius:14px}
-.svc.open .body{grid-template-rows:1fr}.svc.open .body p{padding-bottom:28px}.svc.open i{rotate:45deg}
-
-.steps{list-style:none}
-.steps li{display:grid;grid-template-columns:90px 1fr 1.4fr;gap:20px;padding:28px 12px;border-bottom:1px solid var(--line);transition:background .3s,padding .3s}
-.steps li:hover{background:var(--panel);padding-left:28px}
-.steps b{color:var(--orange);font-stretch:125%}.steps h3{font-size:1.4rem}.steps p{color:var(--muted)}
-@media(max-width:680px){.steps li{grid-template-columns:44px 1fr}.steps p{grid-column:2}}
-
-.studio{display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:center}
-.studio>*{min-width:0}
-@media(max-width:800px){.studio,.contact{grid-template-columns:1fr!important}}
-label{display:block;font-weight:700;font-size:.88rem;margin-bottom:6px}
-input,textarea,select{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px}
-#mock{--a:#ff6a13;--b:#fff4ea;--t:#2a1206;background:var(--b);color:var(--t);border-radius:20px;padding:clamp(22px,5vw,54px);transform:perspective(1100px) rotateY(-9deg) rotateX(4deg);transition:background .5s,color .5s;box-shadow:0 40px 80px #000}
-#mock h4{font-size:clamp(1.4rem,3.4vw,2.6rem);margin:26px 0 22px;overflow-wrap:anywhere}
-#mock span{display:inline-block;background:var(--a);color:var(--b);border-radius:99px;padding:9px 22px;font-weight:700}
-
-.marquee{overflow:hidden;border-block:1px solid var(--line);padding:22px 0}
-.marquee div{display:flex;width:max-content;animation:slide 30s linear infinite;white-space:nowrap;font-size:1.8rem}
-.marquee span{padding:0 28px}.marquee span:nth-child(even){color:var(--orange)}
-@keyframes slide{to{translate:-50% 0}}
-
-#contact{padding-bottom:100px;overflow:hidden}
-#contact h2{font-size:clamp(1.9rem,7vw,5.6rem);text-align:center;margin-bottom:50px}
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:50px;position:relative;z-index:2}
-.contact>*{min-width:0}.contact p{margin-bottom:16px;overflow-wrap:anywhere}
-.mailbig{font-size:clamp(1.05rem,2.3vw,1.7rem);font-weight:700;color:var(--amber);user-select:all}
-#status{color:var(--amber);margin-top:10px}#draft{display:none;margin-top:10px;min-height:150px}
-.sun{height:280px;margin-top:40px;position:relative;overflow:hidden}
-.sun::before{content:"";position:absolute;left:50%;top:20px;width:460px;height:460px;translate:-50% 0;border-radius:50%;background:linear-gradient(var(--amber),var(--orange) 28%,var(--red) 48%,transparent 65%);box-shadow:0 -10px 90px rgba(255,106,19,.35);animation:rise 6s ease-in-out infinite alternate}
-@keyframes rise{to{top:55px}}
-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.85rem;color:var(--muted)}
-dialog{margin:auto;width:min(620px,100% - 28px);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:22px;padding:22px}
-dialog::backdrop{background:rgba(0,0,0,.8);backdrop-filter:blur(8px)}
-dialog[open]{animation:pop .4s}@keyframes pop{from{scale:.85;opacity:0}}
-dialog canvas{width:100%;border-radius:14px;display:block;margin-bottom:16px}dialog p{color:var(--muted);margin:8px 0 18px}
-.in{animation:up .9s cubic-bezier(.2,.8,.2,1) backwards}@keyframes up{from{opacity:0;translate:0 60px}}
-@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-
-<div id="menu" class="big">
-  <button id="closeMenu" aria-label="Close menu">Close ✕</button>
-  <a href="#home">Home</a><a href="#work">Works</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a>
-</div>
-<nav class="dock" aria-label="Sections"><a href="#home" class="on">Home</a><a href="#about">About</a><a href="#work">Works</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
-
-<header class="hero" id="home">
-  <div class="aura" id="aura"></div>
-  <div class="top"><b>KD ✶</b><a class="mail" href="mailto:kartik.asterstudio@gmail.com">kartik.asterstudio@gmail.com</a><button id="menuBtn">☰ Menu</button></div>
-  <h1 class="name big" id="name" aria-label="Kartik Dhaktod">KARTIK</h1>
-  <div class="sur"><span><i class="dot"></i>Open for new projects</span><span>Web developer · AI expert</span></div>
-  <div id="portrait">
-    <img src="kartik.webp" alt="Kartik Dhaktod">
-  </div>
-  <div class="outline big" aria-hidden="true">DHAKTOD</div>
-  <canvas id="orbit" aria-hidden="true"></canvas>
-  <div class="side left">
-    <h2>I build websites and creative work with AI</h2>
-    <p>Websites, visuals, video, chatbots and automation from one freelancer.</p>
-    <a class="pill" href="#contact">Let's talk <i>↗</i></a>
-  </div>
-  <div class="side" id="feature">
-    <canvas id="fart" width="440" height="260"></canvas>
-    <div><span><b id="ftitle"></b><br><span id="fcat"></span></span><span style="display:flex;gap:6px"><button id="prev" aria-label="Previous project">‹</button><button id="next" aria-label="Next project">›</button></span></div>
-  </div>
-</header>
-
-<section id="about">
-  <div class="badge" aria-hidden="true"><svg viewBox="0 0 140 140"><path id="circ" d="M70 70m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0" fill="none"/><text fill="#f7f4f1" font-size="12.5" font-weight="700"><textPath href="#circ" textLength="322">AI POWERED ✦ WEB DEVELOPER ✦</textPath></text></svg><b>✶</b></div>
-  <canvas class="float" data-art="0" width="320" height="240" style="left:5%;top:14%;rotate:-8deg" data-speed=".18"></canvas>
-  <canvas class="float" data-art="1" width="320" height="240" style="right:6%;top:30%;rotate:7deg" data-speed="-.14"></canvas>
-  <canvas class="float" data-art="2" width="320" height="240" style="left:11%;bottom:8%;rotate:5deg" data-speed="-.1"></canvas>
-  <div class="wrap">
-    <div class="words big" id="words"><p>Websites</p><p>AI visuals</p><p>Motion</p><p>Chatbots</p><p>Automation</p></div>
-    <p class="intro">I'm Kartik Dhaktod, a freelance web developer. I use AI to design, build and create faster, and I check the result by hand.</p>
-  </div>
-</section>
-
-<section id="work"><div class="wrap">
-  <div class="head"><div class="ghost big" aria-hidden="true">Portfolio</div><h2 class="big">Selected work</h2></div>
-  <div class="filters" id="filters"></div>
-  <div class="works" id="works"></div>
-</div></section>
-
-<section id="services"><div class="wrap">
-  <div class="head"><div class="ghost big" aria-hidden="true">Service</div><h2 class="big">What I do</h2></div>
-  <div id="svcs"></div>
-</div></section>
-
-<section id="process"><div class="wrap">
-  <div class="head"><div class="ghost big" aria-hidden="true">Process</div><h2 class="big">How we work</h2></div>
-  <ol class="steps">
-    <li><b>01</b><h3>Discover</h3><p>We talk about your business, your customers and your goal.</p></li>
-    <li><b>02</b><h3>Design</h3><p>I explore directions with AI, then refine the one you choose.</p></li>
-    <li><b>03</b><h3>Build</h3><p>I develop the site, add motion and connect any AI features.</p></li>
-    <li><b>04</b><h3>Launch</h3><p>I test on phone and desktop, publish it and show you how to update it.</p></li>
-  </ol>
-</div></section>
-
-<section id="studio"><div class="wrap">
-  <div class="head"><div class="ghost big" aria-hidden="true">Studio</div><h2 class="big">Try your idea</h2></div>
-  <div class="studio">
-    <div><label for="bname">Business name</label><input id="bname" maxlength="26" value="Chai Corner">
-      <label for="bmood">Style</label><select id="bmood"><option>Sunset</option><option>Midnight</option><option>Fresh</option><option>Mono</option></select>
-      <a class="pill" href="#contact" id="useIdea">Request this style <i>↗</i></a></div>
-    <div id="mock"><b id="mName"></b><h4 class="big">Your story, beautifully online</h4><span>Get started</span></div>
-  </div>
-</div></section>
-
-<div class="marquee big" aria-hidden="true"><div id="marquee"></div></div>
-
-<section id="contact"><div class="wrap">
-  <h2 class="big">Ready to<br>collaborate?</h2>
-  <div class="contact">
-    <div><p><i class="dot"></i>Open for new projects</p><p>Have a project in mind? Write to me.</p><p class="mailbig">kartik.asterstudio@gmail.com</p></div>
-    <form id="form">
-      <label for="fn">Your name</label><input id="fn" required>
-      <label for="fm">Project details</label><textarea id="fm" rows="5" required></textarea>
-      <button class="pill" type="submit">Copy my message <i>↗</i></button>
-      <p id="status" role="status"></p><textarea id="draft" readonly aria-label="Your message"></textarea>
-    </form>
-  </div>
-  <div class="sun"></div>
-  <footer><span>© 2026 Kartik Dhaktod</span><a href="#home">Back to top ↑</a></footer>
-</div></section>
-
-<dialog id="modal"><canvas id="dart" width="640" height="400"></canvas><small id="dcat"></small><h3 id="dtitle" class="big"></h3><p id="dtext"></p><a class="pill" id="dlink" target="_blank" rel="noopener" style="margin:0 10px 10px 0">View live <i>↗</i></a><form method="dialog" style="display:inline-block"><button class="pill">Close <i>✕</i></button></form></dialog>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11110f">
+<meta name="description" content="Kartik Dhaktod is a freelance web developer working with AI. Explore websites, creative projects and workflow automation at Aster Studio.">
+<title>Kartik Dhaktod — Aster Studio Portfolio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23fc4c38'/%3E%3Ctext x='6' y='52' font-family='Arial' font-size='64' font-weight='bold'%3E*%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/anton.ttf" as="font" type="font/ttf" crossorigin>
 <script>
-/* ===== EDIT HERE ===== */
-const PHOTO = "kartik.webp"; /* your cut-out photo */
-/* title, category, description, image, live link ("" hides the button) */
-const PROJECTS = [
- ["Maison Aura","Beauty studio","Demo website for a beauty studio: a scroll-driven walkthrough, an AI stylist concept with photo upload, a gallery, reviews and appointment booking.","salon.webp",""],
- ["Kinetic","Fitness studio","Demo website for a fitness studio: attendance streaks, a diet and macro planner, a workout progress camera, form guides with a rest timer and an owner area.","fitness.webp","https://asterstudio-kartik.github.io/Kinetic-Fitness-Studio-Demo/"],
- ["Brightline Dental","Dental clinic","Demo website for a dental clinic: a before and after slider, services with prices, a booking form and an FAQ.","dental.webp","https://asterstudio-kartik.github.io/Brightline-Dental-Demo/"]
-];
-const SERVICES = [["Web design & development","Portfolios, business sites and landing pages with motion, built for phones and desktops."],["AI images & branding","Logos, product visuals and social graphics that match your brand."],["AI video & motion","Reels, promos and animated explainers."],["Chatbots & assistants","Assistants that answer customer questions and collect leads."],["Workflow automation","Forms, sheets, email and AI connected so repeat work runs itself."]];
-
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
-const MAIL="kartik.asterstudio@gmail.com";
-$("#portrait img").src=PHOTO;
-
-$("#name").replaceChildren(...[..."KARTIK"].map((c,i)=>{const s=el("span","",c);s.style.setProperty("--i",i);s.setAttribute("aria-hidden","true");return s}));
-
-/* generated artwork for sample projects */
-function art(canvas,n){
-  const x=canvas.getContext("2d"),W=canvas.width,H=canvas.height,h=[18,6,34,350,24,12][n%6];
-  const p=PROJECTS[n%PROJECTS.length][3];
-  if(p){const i=new Image();i.onload=()=>{const k=Math.max(W/i.width,H/i.height);x.drawImage(i,(W-i.width*k)/2,(H-i.height*k)/2,i.width*k,i.height*k)};i.src=p;return}
-  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,`hsl(${h},80%,9%)`);g.addColorStop(1,`hsl(${h},90%,38%)`);x.fillStyle=g;x.fillRect(0,0,W,H);
-  x.lineWidth=2;
-  for(let i=0;i<16;i++){x.strokeStyle=`hsla(${h+i*3},100%,68%,${.1+i*.045})`;x.beginPath();
-    if(n%3===0)x.ellipse(W*.68,H*.42,18+i*W/38,10+i*H/42,i*.16,0,7);
-    else if(n%3===1){for(let a=0;a<=W;a+=8){const y=H*.15+i*H/24+Math.sin(a/(W/9)+i*.3)*H/12;a?x.lineTo(a,y):x.moveTo(a,y)}}
-    else{x.save();x.translate(W*.6,H*.5);x.rotate(i*.13);const s=20+i*W/30;x.rect(-s/2,-s/2,s,s);x.stroke();x.restore();continue}
-    x.stroke()}
-  x.fillStyle="#fff";x.font=`800 ${W/13}px Archivo, sans-serif`;x.fillText(PROJECTS[n][0],W*.06,H*.88,W*.7);
+if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('build-initializing');
+  document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('build-initializing'), {once:true});
 }
-
-PROJECTS.forEach((p,n)=>{
-  const b=el("button","work"),shot=el("div","shot"),c=el("canvas");b.dataset.cat=p[1];c.width=640;c.height=480;
-  shot.append(c,el("em","","View"));b.append(shot,el("h3","big",p[0]),el("small","",p[1]+" · demo"));$("#works").append(b);art(c,n);
-  b.onclick=()=>open(n);
-});
-function open(n){const p=PROJECTS[n];art($("#dart"),n);$("#dcat").textContent=p[1];$("#dtitle").textContent=p[0];$("#dtext").textContent=p[2];const l=$("#dlink");l.hidden=!p[4];if(p[4])l.href=p[4];$("#modal").showModal()}
-["All",...new Set(PROJECTS.map(p=>p[1]))].forEach((f,i)=>{const b=el("button","",f);b.setAttribute("aria-pressed",!i);
-  b.onclick=()=>{$$("#filters button").forEach(o=>o.setAttribute("aria-pressed",o===b));$$(".work").forEach(w=>w.hidden=f!=="All"&&w.dataset.cat!==f)};$("#filters").append(b)});
-$$(".float").forEach(c=>art(c,+c.dataset.art));
-
-let cur=0;
-function feature(i){cur=(i+PROJECTS.length)%PROJECTS.length;art($("#fart"),cur);$("#ftitle").textContent=PROJECTS[cur][0];$("#fcat").textContent=PROJECTS[cur][1]}
-$("#prev").onclick=()=>feature(cur-1);$("#next").onclick=()=>feature(cur+1);$("#fart").onclick=()=>open(cur);feature(0);
-if(!calm)setInterval(()=>{if(!$("#feature").matches(":hover,:focus-within"))feature(cur+1)},4000);
-
-SERVICES.forEach(([t,d],i)=>{const w=el("div","svc"+(i?"":" open")),b=el("button","big"),body=el("div","body"),inner=el("div");
-  b.append(el("span","",t),el("i","","＋"));b.setAttribute("aria-expanded",!i);inner.append(el("p","",d));body.append(inner);w.append(b,body);$("#svcs").append(w);
-  b.onclick=()=>{const was=w.classList.contains("open");$$(".svc").forEach(s=>{s.classList.remove("open");s.firstChild.setAttribute("aria-expanded",false)});if(!was){w.classList.add("open");b.setAttribute("aria-expanded",true)}}});
-
-const tools=["ChatGPT","Claude","Midjourney","Runway","ElevenLabs","JavaScript","React","Figma","Framer"];
-[...tools,...tools].forEach(t=>$("#marquee").append(el("span","",t+" ✶")));
-
-$("#menuBtn").onclick=()=>{$("#menu").classList.add("open");setTimeout(()=>$("#closeMenu").focus(),100)};
-const shut=()=>$("#menu").classList.remove("open");
-$("#closeMenu").onclick=shut;$$("#menu a").forEach(a=>a.onclick=shut);addEventListener("keydown",e=>e.key==="Escape"&&shut());
-
-const MOODS={Sunset:["#ff6a13","#fff4ea","#2a1206"],Midnight:["#7fe7ff","#0a1024","#eef3ff"],Fresh:["#047857","#effdf5","#06281c"],Mono:["#111111","#f4f4f2","#111111"]};
-function mock(){const [a,b,t]=MOODS[$("#bmood").value],m=$("#mock").style;m.setProperty("--a",a);m.setProperty("--b",b);m.setProperty("--t",t);$("#mName").textContent=$("#bname").value||"Your business"}
-$("#bname").oninput=mock;$("#bmood").onchange=mock;mock();
-$("#useIdea").onclick=()=>$("#fm").value=`I'd like a website for ${$("#bname").value||"my business"} in the ${$("#bmood").value} style.`;
-
-$("#form").onsubmit=async e=>{e.preventDefault();const m=`To: ${MAIL}\nFrom: ${$("#fn").value}\n\n${$("#fm").value}`;$("#draft").value=m;$("#draft").style.display="block";
-  try{await navigator.clipboard.writeText(m);$("#status").textContent=`Copied. Paste it into an email to ${MAIL} and send.`}catch{$("#draft").select();$("#status").textContent=`Copy the text below and email it to ${MAIL}.`}};
-
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
-$$(".head,.steps li,.work,.svc,#contact h2").forEach(e=>io.observe(e));
-
-function onScroll(){
-  const words=$$("#words p"),mid=innerHeight/2;let best=0,d=1e9;
-  words.forEach((w,i)=>{const r=w.getBoundingClientRect(),k=Math.abs(r.top+r.height/2-mid);if(k<d){d=k;best=i}});
-  words.forEach((w,i)=>w.classList.toggle("on",i===best));
-  const top=$("#about").getBoundingClientRect().top;
-  if(!calm)$$(".float").forEach(f=>f.style.translate=`0 ${top*f.dataset.speed}px`);
-  let id="home";["home","about","work","services","contact"].forEach(s=>{if($("#"+s).getBoundingClientRect().top<mid)id=s});
-  $$(".dock a").forEach(a=>a.classList.toggle("on",a.hash==="#"+id));
-}
-addEventListener("scroll",onScroll,{passive:true});onScroll();
-
-/* pointer parallax and 3D tilt */
-let mx=0,my=0;
-addEventListener("pointermove",e=>{if(calm||e.pointerType==="touch")return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;
-  $("#portrait").style.transform=`perspective(900px) translate(${mx*-18}px,${my*-8}px) rotateY(${mx*10}deg)`;
-  $("#aura").style.setProperty("--px",mx*40+"px");$("#aura").style.setProperty("--py",my*30+"px")});
-$$(".work").forEach(w=>{w.onpointermove=e=>{if(calm||e.pointerType==="touch")return;const r=w.getBoundingClientRect();w.style.transform=`perspective(900px) rotateY(${((e.clientX-r.left)/r.width-.5)*9}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*7}deg)`};w.onpointerleave=()=>w.style.transform=""});
-
-/* 3D orbit of light around the portrait; the back half is hidden behind the body */
-const cv=$("#orbit"),cx=cv.getContext("2d");
-const dots=Array.from({length:520},(_,i)=>({a:Math.random()*6.283,r:.85+Math.random()*.3,y:(Math.random()-.5)*.07,s:Math.random()*1.8+.4,v:.5+Math.random()*.6,ring:i%2}));
-function draw(t){
-  const w=cv.clientWidth,h=cv.clientHeight,k=Math.min(devicePixelRatio,2);if(cv.width!==w*k||cv.height!==h*k){cv.width=w*k;cv.height=h*k}
-  cx.setTransform(k,0,0,k,0,0);cx.clearRect(0,0,w,h);
-  const R=Math.min(w*.4,h*.48),ox=w/2,oy=h*.7;
-  for(const d of dots){const a=d.a+t*.35*d.v,z=Math.sin(a)*d.r,x=Math.cos(a)*d.r*R,roll=(d.ring?-.22:.16)+mx*.2;
-    const y=z*R*(.22+my*.12)+d.y*R, px=ox+x*Math.cos(roll)-y*Math.sin(roll), py=oy+x*Math.sin(roll)+y*Math.cos(roll);
-    if(z<0&&Math.abs(px-ox)<R*.4)continue;
-    cx.globalAlpha=.25+(z+1.15)*.3;cx.fillStyle=d.ring?"#ffc45c":"#ff7a2a";cx.beginPath();cx.arc(px,py,d.s*(1+z*.4),0,7);cx.fill()}
-}
-if(calm)draw(1);else (function loop(ms=0){if(scrollY<innerHeight)draw(ms/1000);requestAnimationFrame(loop)})();
 </script>
-</body>
-</html>
+<link rel="stylesheet" href="style.css">
+<script defer src="studio.js"></script>
+<script defer src="build-animation.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="page mast"><a class="brand" href="#top"><i class="aster" aria-hidden="true"></i>Aster Studio</a>
+<nav aria-label="Main navigation"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><button class="replay-build" type="button" hidden>Replay build</button></nav>
+<a class="contact-link" href="#contact">Let’s talk<span aria-hidden="true" class="little-plus">+</span></a></header>
+<main id="main">
+<section class="page hero" aria-labelledby="name">
+<div class="hero-rule mono"><span>Independent developer &amp; AI creative</span><span>Portfolio / 2026</span></div>
+<svg class="portfolio-type" viewBox="0 0 1200 172" preserveAspectRatio="none" aria-hidden="true"><defs>
+<pattern id="ink" width="4.4" height="4.4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#fb4c38"/></pattern>
+<linearGradient id="fade" x2="1" y2="0"><stop stop-color="#fff"/><stop offset=".62" stop-color="#8d8d8d"/><stop offset="1" stop-color="#222"/></linearGradient><mask id="inkfade"><rect width="1200" height="172" fill="url(#fade)"/></mask>
+</defs><g font-family="Anton, Impact, sans-serif" font-size="194" letter-spacing="-3"><text x="1" y="169" textLength="1198" lengthAdjust="spacingAndGlyphs" fill="url(#ink)" mask="url(#inkfade)">PORTFOLIO</text><text x="1" y="169" textLength="1198" lengthAdjust="spacingAndGlyphs" fill="none" stroke="#f04b37" stroke-width="1">PORTFOLIO</text></g></svg>
+<div class="hero-grid">
+<div class="intro"><p class="hello">Hey, I’m</p><h1 id="name"><span>KARTIK</span><br>DHAKTOD<span class="red period">.</span></h1>
+<p class="lead">I build websites and creative work with AI.</p><a class="button" href="#work">Explore my work</a></div>
+<figure class="portrait"><div class="portrait-art"><div class="p-grid"></div><div class="p-rings"></div><span class="reg tl" aria-hidden="true">+</span><span class="reg tr" aria-hidden="true">+</span><img src="assets/kartik.webp" width="1000" height="1152" alt="Kartik Dhaktod" fetchpriority="high"><span class="reg bl" aria-hidden="true">+</span><span class="reg br" aria-hidden="true">+</span></div>
+<figcaption class="mono"><span>Kartik Dhaktod</span><span>Portrait / KD</span></figcaption></figure>
+<aside class="hero-side"><div class="availability"><i></i>Open for new projects</div>
+<p>Freelance web developer working across design, motion and automation.</p>
+<div class="index-label mono">Project index</div>
+<a class="index-link" href="#maison-aura"><img src="assets/salon.webp" alt="" width="58" height="38"><span>Maison Aura</span><i>01</i></a>
+<a class="index-link" href="#kinetic"><img src="assets/fitness.webp" alt="" width="58" height="38"><span>Kinetic</span><i>02</i></a>
+<a class="index-link" href="#brightline"><img src="assets/dental.webp" alt="" width="58" height="38"><span>Brightline Dental</span><i>03</i></a>
+</aside></div>
+</section>
+<div class="ticker" aria-label="Web development, AI visuals, motion design, chatbots and automation"><div class="ticker-track" aria-hidden="true"><span>WEB DEVELOPMENT ✷ AI VISUALS ✷ MOTION DESIGN ✷ CHATBOTS ✷ AUTOMATION ✷ </span><span>WEB DEVELOPMENT ✷ AI VISUALS ✷ MOTION DESIGN ✷ CHATBOTS ✷ AUTOMATION ✷ </span></div></div>
+<section class="page section" id="work"><div class="section-head"><h2>Selected work<span>.</span></h2><span class="mono">Three studio demos</span></div>
+<div class="work-grid">
+<article id="maison-aura"><button class="project-shot beauty" type="button" data-project="maison-aura" aria-label="View Maison Aura project"><img loading="lazy" src="assets/salon.webp" alt="Maison Aura’s beauty studio website" width="960" height="720"><span>View project</span></button><div class="project-line"><h3>Maison Aura</h3><span class="mono">01 / 03</span></div><p>Beauty studio · Scroll-driven experience</p></article>
+<article id="kinetic"><button class="project-shot gym" type="button" data-project="kinetic" aria-label="View Kinetic project"><img loading="lazy" src="assets/fitness.webp" alt="Kinetic’s fitness dashboard" width="960" height="720"><span>View project</span></button><div class="project-line"><h3>Kinetic</h3><span class="mono">02 / 03</span></div><p>Fitness studio · Interactive dashboard</p></article>
+<article id="brightline"><button class="project-shot clinic" type="button" data-project="brightline" aria-label="View Brightline Dental project"><img loading="lazy" src="assets/dental.webp" alt="Brightline Dental’s clinic website" width="960" height="720"><span>View project</span></button><div class="project-line"><h3>Brightline Dental</h3><span class="mono">03 / 03</span></div><p>Dental clinic · Appointment booking</p></article>
+</div></section>
+<section id="services" class="paper"><div class="page section split"><div><span class="mono label">Studio services</span><h2>What I do<span>.</span></h2></div>
+<div class="services">
+<details open><summary>Web design &amp; development</summary><p>Portfolios, business websites and landing pages with motion, built for phones and desktops.</p></details>
+<details><summary>AI images &amp; branding</summary><p>Logos, product visuals and social graphics made to match your brand.</p></details>
+<details><summary>AI video &amp; motion</summary><p>Reels, animated explainers and short promotional videos.</p></details>
+<details><summary>Chatbots &amp; assistants</summary><p>Assistants that answer customer questions and collect leads.</p></details>
+<details><summary>Workflow automation</summary><p>I connect forms, spreadsheets, email and AI to take repeat tasks off your list.</p></details>
+</div></div></section>
+<section class="page section" id="about"><div class="split about"><div><span class="mono label">About Kartik</span><h2>Behind<br>the work<span>.</span></h2></div><div><p class="about-intro">I’m Kartik Dhaktod, a freelance web developer. I use AI to explore ideas and build faster, then check the work by hand.</p><p class="mono label">My toolkit</p><ul class="toolkit"><li>JavaScript</li><li>React</li><li>Figma</li><li>Framer</li><li>ChatGPT</li><li>Claude</li><li>Midjourney</li><li>Runway</li><li>ElevenLabs</li></ul></div></div>
+<h3 class="process-title">How we work</h3><ol class="process"><li><h4>Discover</h4><p>We talk about your business, your customers and what the project needs to achieve.</p></li><li><h4>Design</h4><p>I explore directions with AI, then refine the one you choose.</p></li><li><h4>Build</h4><p>I develop the site, add motion and connect the AI features you need.</p></li><li><h4>Launch</h4><p>I test on phones and desktops, publish the site and show you how to update it.</p></li></ol></section>
+<section class="page studio-block" id="studio"><details class="studio"><summary>Try your idea <small class="mono">Style preview</small></summary><div class="studio-inner"><div><label for="business">Business name</label><input id="business" maxlength="40" value="Chai Corner"><label for="mood">Visual style</label><select id="mood"><option>Sunset</option><option>Midnight</option><option>Fresh</option><option>Mono</option></select><a id="request-style" class="button" href="#contact">Request this style</a></div><div id="mock" data-mood="Sunset"><span class="mono">Brand preview</span><strong id="mock-name">Chai Corner</strong><span class="swatches" aria-label="Style color palette"><i></i><i></i><i></i></span></div></div></details></section>
+<section id="contact" class="contact"><div class="page section split"><div><span class="mono label">Open for new projects</span><h2>Let’s talk<span>.</span></h2><p>Have a project in mind?</p><a class="email" href="mailto:kartik.asterstudio@gmail.com">kartik.asterstudio@gmail.com</a></div>
+<form id="enquiry"><label for="sender">Your name</label><input id="sender" name="name" required autocomplete="name"><label for="brief">Project details</label><textarea id="brief" name="message" required rows="3"></textarea><div class="form-actions"><button class="button" type="submit">Draft email</button><button id="copy" class="quiet" type="button">Copy message</button></div><p id="status" role="status"></p></form></div></section>
+</main>
+<footer class="page"><a class="brand" href="#top"><i class="aster" aria-hidden="true"></i>Aster Studio</a><span>© 2026 Kartik Dhaktod</span><a href="#top">Back to top</a></footer>
+<dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-bar"><span class="mono">Project details</span><form method="dialog"><button aria-label="Close project" class="close">×</button></form></div><img id="dialog-shot" alt=""><div class="dialog-copy"><span id="dialog-category" class="mono"></span><h2 id="dialog-title"></h2><p id="dialog-description"></p><a id="demo" class="button" target="_blank" rel="noopener noreferrer">Visit live demo</a></div></dialog>
+</body></html>
